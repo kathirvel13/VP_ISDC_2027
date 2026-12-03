@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vayuputra ISDC 2027 Drone</title>
+<meta name="description" content="Interactive 3D CAD concept of Team Vayuputra's ISDC 2027 quadcopter (PSG iTech).">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+  /* Light theme only, in the team colours: black + orange */
+  :root {
+    color-scheme: light;
+    --bg: #ffffff; --panel: #ffffff; --text: #111111; --muted: #5a5a5a;
+    --line: #e6e2dd; --accent: #f26b1d; --accent-dark: #c94f0c; --black: #111111;
+    --viewer: #f7f4f1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .topbar { background: var(--black); border-bottom: 4px solid var(--accent); }
+  header { padding: 18px 16px 16px; max-width: 1200px; margin: 0 auto; color: #fff; }
+  h1 { margin: 0; font-size: 1.5rem; letter-spacing: .2px; }
+  h1 span { color: var(--accent); }
+  .sub { color: #d6d6d6; margin: 4px 0 0; }
+  main { margin-top: 16px !important; }
+  main { max-width: 1200px; margin: 0 auto; padding: 8px 16px 24px;
+         display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
+  model-viewer { width: 100%; height: 72vh; min-height: 380px; border-radius: 12px;
+                 background: var(--viewer); border: 1px solid var(--line);
+                 --poster-color: transparent; }
+  .progress { position: absolute; inset: auto 0 0 0; height: 4px; background: transparent; }
+  .progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  aside { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  aside { border-top: 4px solid var(--accent); }
+  aside h2 { font-size: 1rem; margin: 0 0 8px; }
+  ul { list-style: none; padding: 0; margin: 0 0 16px; }
+  li { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  li:last-child { border-bottom: 0; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; transform: translateY(1px);
+        border: 1px solid rgba(127,127,127,.4); }
+  .note { font-size: .85rem; color: var(--muted); }
+  .note strong { color: var(--text); }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--black);
+           background: var(--black); color: #fff; cursor: pointer; }
+  button:hover { background: var(--accent); border-color: var(--accent); }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button.active { background: var(--accent); border-color: var(--accent); }
+  #spin { background: #fff; color: var(--black); }
+  #spin:hover { background: var(--black); color: #fff; }
+  footer { max-width: 1200px; margin: 0 auto; padding: 14px 16px 24px; color: var(--muted);
+           font-size: .85rem; border-top: 1px solid var(--line); }
+  @media (max-width: 820px) {
+    main { grid-template-columns: 1fr; }
+    model-viewer { height: 60vh; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar"><header>
+  <h1>Team <span>Vayuputra</span> · ISDC 2027 quadcopter</h1>
+  <p class="sub">Interactive CAD concept. Drag to rotate, scroll or pinch to zoom, right-drag or two-finger drag to pan.</p>
+</header></div>
+
+<main>
+  <div>
+    <model-viewer id="mv" src="VP_Drone.glb" alt="3D CAD model of the Vayuputra ISDC 2027 S500 quadcopter"
+      camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="3000" rotation-per-second="20deg"
+      shadow-intensity="0.8" exposure="1.1" camera-orbit="35deg 65deg auto" ar ar-modes="webxr scene-viewer quick-look">
+      <div class="progress" slot="progress-bar"><span id="bar"></span></div>
+    </model-viewer>
+    <div class="controls">
+      <button data-orbit="35deg 65deg auto">Isometric</button>
+      <button data-orbit="90deg 90deg auto">Front</button>
+      <button data-orbit="0deg 90deg auto">Side</button>
+      <button data-orbit="0deg 0.1deg auto">Top</button>
+      <button id="spin">Pause rotation</button>
+    </div>
+  </div>
+
+  <aside>
+    <h2>Main systems</h2>
+    <ul>
+      <li><span class="sw" style="background:#2e3136"></span><span><strong>Frame</strong>: S500</span></li>
+      <li><span class="sw" style="background:#b31a1a"></span><span><strong>Motors</strong>: T-Motor AIR2216 II 920 kV, T1045 props</span></li>
+      <li><span class="sw" style="background:#5959cc"></span><span><strong>ESCs</strong>: T-Motor AIR 20 A</span></li>
+      <li><span class="sw" style="background:#cdd1d9"></span><span><strong>Flight controller</strong>: Pixhawk 2.4.8</span></li>
+      <li><span class="sw" style="background:#d9591a"></span><span><strong>Battery</strong>: 4S 5200 mAh LiPo</span></li>
+      <li><span class="sw" style="background:#f28c1a"></span><span><strong>Gripper</strong>: MG995-driven</span></li>
+      <li><span class="sw" style="background:#4073d9"></span><span><strong>FPV</strong>: Caddx Ratel 2 + SpeedyBee TX800 VTX</span></li>
+    </ul>
+    <p class="note"><italic>CAD concept, not a record of the built drone.</italic>
+      <!--Some parts are simplified or placed approximately (receiver, power module, camera position,
+      gripper servo); the GPS, science sensor and cleaning module are not modelled yet.--></p>
+  </aside>
+</main>
+
+<footer>Team Vayuputra | PSG Institute of Technology and Applied Research, Coimbatore</footer>
+
+<script>
+  const mv = document.getElementById('mv');
+  mv.addEventListener('progress', e => {
+    document.getElementById('bar').style.width = (e.detail.totalProgress * 100) + '%';
+    if (e.detail.totalProgress === 1) document.getElementById('bar').parentElement.style.display = 'none';
+  });
+  document.querySelectorAll('[data-orbit]').forEach(b => b.addEventListener('click', () => {
+    mv.cameraOrbit = b.dataset.orbit; mv.autoRotate = false;
+    document.querySelectorAll('[data-orbit]').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('spin').textContent = 'Resume rotation';
+  }));
+  document.getElementById('spin').addEventListener('click', e => {
+    mv.autoRotate = !mv.autoRotate;
+    e.target.textContent = mv.autoRotate ? 'Pause rotation' : 'Resume rotation';
+  });
+</script>
+</body>
+</html>
